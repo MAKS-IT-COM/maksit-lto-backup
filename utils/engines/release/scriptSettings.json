@@ -71,7 +71,30 @@
       "publishDir": "..\\..\\..\\releases\\MaksIT.LTO.Backup.UI\\win-x64",
       "installScope": "perMachine",
       "iconPath": "..\\..\\..\\src\\MaksIT.LTO.Backup.UI\\Assets\\icon.ico",
-      "exeNamePattern": "maksit-lto-backup-{version}.exe"
+      "exeNamePattern": "maksit-lto-backup-{version}.exe",
+      "requiredPublishFiles": [
+        "MaksIT.LTO.Core.dll",
+        "MaksIT.LTO.Backup.Shared.dll"
+      ]
+    },
+    {
+      "name": "MsixPack",
+      "stageLabel": "build",
+      "enabled": true,
+      "packageName": "MAKS-IT.LtoBackup",
+      "publisher": "CN=FCC8C0E7-6D5F-4028-B8EE-903B88C0C8F9",
+      "publisherDisplayName": "MaksIT",
+      "displayName": "LTO Backup",
+      "description": "LTO tape backup toolkit",
+      "executableName": "MaksIT.LTO.Backup.UI.exe",
+      "runtimeIdentifier": "win-x64",
+      "iconPath": "..\\..\\..\\src\\MaksIT.LTO.Backup.UI\\Assets\\icon.png",
+      "msixNamePattern": "maksit-lto-backup-{version}.msix",
+      "requiredPublishFiles": [
+        "MaksIT.LTO.Core.dll",
+        "MaksIT.LTO.Backup.Shared.dll"
+      ],
+      "publishDir": "..\\..\\..\\releases\\MaksIT.LTO.Backup.UI\\win-x64"
     },
     {
       "name": "FlatpakPack",
@@ -129,13 +152,6 @@
       "requireReleaseAssets": true
     },
     {
-      "name": "DotNetNuGet",
-      "stageLabel": "release",
-      "enabled": false,
-      "nugetSecret": "NuGet",
-      "source": "https://api.nuget.org/v3/index.json"
-    },
-    {
       "name": "NpmPublish",
       "stageLabel": "release",
       "enabled": false,
@@ -154,8 +170,11 @@
       "excludePatterns": [
         "*.zip",
         "*.exe",
-        "*.flatpak"
+        "*.flatpak",
+        "*.msix"
       ]
     }
   ]
 }
+
+
