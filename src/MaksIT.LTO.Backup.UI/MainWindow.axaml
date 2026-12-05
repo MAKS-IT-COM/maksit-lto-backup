@@ -8,6 +8,13 @@
         Height="760"
         MinWidth="880"
         MinHeight="620">
+  <DockPanel>
+    <Menu DockPanel.Dock="Top">
+      <MenuItem Header="Help">
+        <MenuItem Header="Logs" Click="OnLogsClick" />
+        <MenuItem Header="About" Click="OnAboutClick" />
+      </MenuItem>
+    </Menu>
   <Grid Margin="12">
     <Grid.RowDefinitions>
       <RowDefinition Height="Auto" />
@@ -672,4 +679,5 @@
                Background="Transparent" />
     </controls:GroupBox>
   </Grid>
+  </DockPanel>
 </Window>

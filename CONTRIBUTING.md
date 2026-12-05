@@ -57,7 +57,7 @@ Lowercase description; no trailing period.
 ## Code style
 
 - File-scoped namespaces; two blank lines after the last `using`
-- Usings: System → Microsoft → 3rd party → MaksIT (length-sorted within each group; no blank lines between groups)
+- Usings: System -> Microsoft -> 3rd party -> MaksIT (length-sorted within each group; no blank lines between groups)
 - K&R braces; prefer `var`; omit `{}` on single-statement `if` / loops
 - Prefer emulator tests when physical tape is unavailable
 
@@ -65,7 +65,7 @@ Lowercase description; no trailing period.
 
 Include OS, .NET version, `DeviceMode` / `Topology`, and relevant logs. Physical tape/changer bugs should note Windows (`\\.\Tape0` / `\\.\Changer0`) or Linux (`/dev/nst*` / `/dev/sg*`) paths.
 
-If the issue needs hardware you cannot test, funding or drive sponsorship helps — see [README.md](README.md) / Buy Me a Coffee links.
+If the issue needs hardware you cannot test, funding or drive sponsorship helps - see [README.md](README.md) / Buy Me a Coffee links.
 
 ## Pull requests
 

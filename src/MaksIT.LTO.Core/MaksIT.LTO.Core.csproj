@@ -9,8 +9,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="MaksIT.Core" Version="1.6.8" />
+    <PackageReference Include="MaksIT.Core" Version="1.6.15" />
     <PackageReference Include="SMBLibrary" Version="1.5.4" />
   </ItemGroup>
 
 </Project>
+

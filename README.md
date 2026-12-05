@@ -1,10 +1,10 @@
 # MaksIT.LTO.Backup
 
-![Line Coverage](https://img.shields.io/badge/Line%20Coverage-39.8%25-yellow)
-![Branch Coverage](https://img.shields.io/badge/Branch%20Coverage-29.9%25-yellow)
-![Method Coverage](https://img.shields.io/badge/Method%20Coverage-49.5%25-yellowgreen)
+![Line Coverage](https://img.shields.io/badge/Line%20Coverage-39.2%25-yellow)
+![Branch Coverage](https://img.shields.io/badge/Branch%20Coverage-28.4%25-yellow)
+![Method Coverage](https://img.shields.io/badge/Method%20Coverage-49.2%25-yellowgreen)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4)
-![License](https://img.shields.io/badge/License-GPLv2-blue)
+[![License](https://img.shields.io/badge/License-GPLv2-blue)](LICENSE.md)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-0078D6)
 
 Cross-platform toolkit for LTO tape backup and restore. Console, Avalonia UI, and Worker share one service layer.
@@ -19,8 +19,8 @@ See [LICENSE.md](LICENSE.md) (GPLv2). Changes: [CHANGELOG.md](CHANGELOG.md). Con
 
 Device access modes:
 
-- **Physical** — real drive/library on **Windows** (`\\.\Tape0`, `\\.\Changer0`; admin) or **Linux** (`/dev/nst0`, `/dev/sg*`; `tape`/`disk` group)
-- **Emulated** — file-backed drive + library (no hardware; primary CI / no-hardware path)
+- **Physical** - real drive/library on **Windows** (`\\.\Tape0`, `\\.\Changer0`; admin) or **Linux** (`/dev/nst0`, `/dev/sg*`; `tape`/`disk` group)
+- **Emulated** - file-backed drive + library (no hardware; primary CI / no-hardware path)
 
 > Current line is **`0.1.0-alpha.3`** (prerelease, not production-ready). Emulator coverage is the primary validation path; physical tape/changer and Linux SMB are not hardware-proven yet. Use at your own risk.
 
@@ -40,7 +40,7 @@ If you find this project useful, please consider supporting its development:
 - Fail-fast restore on checksum mismatch (`FailFastOnChecksumMismatch`)
 - MAM summary attributes written after backup (app name/version, host, text label)
 - Local paths on all platforms; SMB source/destination on **Windows** (WNet) and **Linux** (SMB2 staging via SMBLibrary)
-- LTO generation block sizes (LTO1–LTO9) and media-capacity checks
+- LTO generation block sizes (LTO1-LTO9) and media-capacity checks
 - Drive ops: load, eject, short erase, status, cartridge memory (MAM) / barcode
 - Library ops: inventory, move medium (emulated; physical Windows `IOCTL_CHANGER_*` and Linux SG_IO)
 - Shared library used by console, Avalonia UI, and Worker
@@ -77,9 +77,9 @@ Automatic scheduling runs **only** when `Topology` is `TapeLibrary`. `Standalone
 
 **Aggregations** define *when* and *in what order* jobs run as one wave (e.g. Night / Afternoon):
 
-- `JobNames` — ordered list of backup job names
-- `Schedule` — UScheduler-compatible calendar with overdue catch-up (`RunMonth`, `RunWeekday`, `RunTime` UTC `HH:mm`, `MinIntervalMinutes`)
-- `Disabled` / `LastRunUtc` — wave-level
+- `JobNames` - ordered list of backup job names
+- `Schedule` - UScheduler-compatible calendar with overdue catch-up (`RunMonth`, `RunWeekday`, `RunTime` UTC `HH:mm`, `MinIntervalMinutes`)
+- `Disabled` / `LastRunUtc` - wave-level
 
 The Worker holds an exclusive lease for the whole aggregation (no mid-wave collisions). If another wave is busy, the due wave retries on the next poll without consuming `LastRunUtc`. After each job: unload cartridge so the next job can claim any empty drive.
 
@@ -116,8 +116,8 @@ Edit the Shared seed for factory defaults, or use the UI **Settings** tab and cl
 `DeviceMode` selects the backend (`Physical` / `Emulated`).  
 `Topology` selects how hardware is used:
 
-- `StandaloneDrive` — **Drive** tab only (load/eject/status/MAM). **Backup** tab runs against that drive.
-- `TapeLibrary` — **Library** tab (inventory, move into drive bays, MAM on loaded cartridge). **Backup** tab runs only when a cartridge is in a drive bay.
+- `StandaloneDrive` - **Drive** tab only (load/eject/status/MAM). **Backup** tab runs against that drive.
+- `TapeLibrary` - **Library** tab (inventory, move into drive bays, MAM on loaded cartridge). **Backup** tab runs only when a cartridge is in a drive bay.
 
 ```json
 {
@@ -149,7 +149,7 @@ Edit the Shared seed for factory defaults, or use the UI **Settings** tab and cl
 ### On-tape format (SchemaVersion 2)
 
 ```text
-[BOT index MLTI] → [file blocks…] → FM → [MLTD preamble] → [length-prefixed AES-GCM descriptor] → FM FM
+[BOT index MLTI] -> [file blocks...] -> FM -> [MLTD preamble] -> [length-prefixed AES-GCM descriptor] -> FM FM
 ```
 
 Append adds another payload+descriptor set at EOD and rewrites the BOT set table (max 16 sets).
@@ -270,6 +270,6 @@ Settings:
 
 ## License
 
-GPLv2 — see [LICENSE.md](./LICENSE.md).
+GPLv2 - see [LICENSE.md](./LICENSE.md).
 
 © Maksym Sadovnychyy (MAKS-IT)

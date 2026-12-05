@@ -1,3 +1,6 @@
+using System.Text.Json.Serialization;
+
+
 namespace MaksIT.LTO.Backup.Shared.Models;
 
 public abstract class PathBase {
@@ -110,6 +113,9 @@ public class Configuration {
   public List<BackupAggregation> Aggregations { get; set; } = [];
   public EmulatorOptions Emulator { get; set; } = new();
   public ServiceOptions Service { get; set; } = new();
+
+  [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+  public string? WhatsNewSeenVersion { get; set; }
 
   public bool IsEmulated =>
     DeviceModes.Matches(DeviceMode, DeviceModes.Emulated);

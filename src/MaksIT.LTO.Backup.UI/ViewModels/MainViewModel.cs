@@ -286,6 +286,9 @@ public partial class MainViewModel : ObservableObject, IDisposable {
   public bool IsSavedTapeLibrary =>
     _configurationFileService.Current.IsTapeLibrary;
 
+  internal ConfigurationFileService ConfigurationFiles =>
+    _configurationFileService;
+
   public bool OperationsEnabled =>
     IsCartridgeLoaded && !IsBusy;
 

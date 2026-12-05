@@ -21,6 +21,8 @@ public sealed class ConfigurationFileService {
 
   public Configuration Current => _current;
 
+  public bool FileExisted { get; }
+
   public ConfigurationFileService(string? configurationPath = null) {
     if (!string.IsNullOrWhiteSpace(configurationPath)) {
       FilePath = configurationPath;
@@ -31,6 +33,7 @@ public sealed class ConfigurationFileService {
       _seedPath = Path.Combine(AppContext.BaseDirectory, SeedFileName);
     }
 
+    FileExisted = File.Exists(FilePath);
     _current = LoadFromDisk();
   }
 
