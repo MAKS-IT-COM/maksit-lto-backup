@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.1.0-alpha.6] - 2026-12-05
+
+### Changed
+
+- Skip MSIX pack on prerelease; keep alpha channel.
+
+
 ## [0.1.0-alpha.5] - 2026-12-05
 
 ### Changed
@@ -98,6 +105,7 @@ Alpha preview versus last published **0.0.2** (HEAD was console-only Windows on 
 - AES-GCM encrypted descriptors, checksum verification, cartridge EEPROM (MAM) read/write.
 - Dependency injection, console and file logging.
 - Build scripts and contributor docs (`README.md`, `CONTRIBUTING.md`, `LICENSE.md`).
+
 
 
 
