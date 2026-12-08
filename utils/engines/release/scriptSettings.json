@@ -2,8 +2,30 @@
   "$schema": "https://json-schema.org/draft-07/schema",
   "title": "LTO Backup Release Script Settings",
   "description": "RepoUtils release pipeline for maksit-lto-backup application binaries.",
-  "repoUtilsSecretsShared": "RepoUtilsSecretsShared",
-  "repoUtilsSecrets": "RepoUtilsSecrets",
+  "secretProviders": {
+    "secretScope": {
+      "organization": "MAKS-IT-COM",
+      "sharedApplication": "Shared",
+      "application": "maksit-lto-backup"
+    },
+    "providers": {
+      "Vault": {
+        "url": "http://172.16.0.14",
+        "apiKeyEnv": "MAKSIT_VAULT"
+      },
+      "EnvVars": {
+        "sharedEnv": "RepoUtilsSecretsShared",
+        "overlayEnv": "RepoUtilsSecrets"
+      }
+    }
+  },
+  "npmRegistries": {
+    "registries": {
+      "Npm": {
+        "url": "https://registry.npmjs.org"
+      }
+    }
+  },
   "plugins": [
     {
       "name": "DotNetReleaseVersion",
@@ -145,6 +167,7 @@
       "name": "GitHub",
       "stageLabel": "release",
       "enabled": true,
+      "secretProvider": "EnvVars",
       "githubSecret": "GitClone",
       "repository": "https://github.com/MAKS-IT-COM/maksit-lto-backup",
       "releaseNotesFile": "..\\..\\..\\CHANGELOG.md",
@@ -155,8 +178,8 @@
       "name": "NpmPublish",
       "stageLabel": "release",
       "enabled": false,
-      "npmSecret": "Npm",
-      "registry": "https://registry.npmjs.org",
+      "secretProvider": "EnvVars",
+      "npmRegistry": "Npm",
       "access": "public",
       "workspaceRoot": "..\\..\\.."
     },
@@ -176,10 +199,5 @@
     }
   ]
 }
-
-
-
-
-
 
 
