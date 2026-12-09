@@ -32,9 +32,7 @@
       "stageLabel": "build",
       "enabled": true,
       "projectFiles": [
-        "..\\..\\..\\src\\MaksIT.LTO.Backup\\MaksIT.LTO.Backup.csproj",
-        "..\\..\\..\\src\\MaksIT.LTO.Backup.UI\\MaksIT.LTO.Backup.UI.csproj",
-        "..\\..\\..\\src\\MaksIT.LTO.Backup.Service\\MaksIT.LTO.Backup.Service.csproj"
+        "..\\..\\..\\src\\MaksIT.LTO.Backup\\MaksIT.LTO.Backup.csproj"
       ]
     },
     {
@@ -199,6 +197,4 @@
     }
   ]
 }
-
-
 
